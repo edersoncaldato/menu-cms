@@ -9,12 +9,6 @@ export const CategoryService = {
     return result.data
   },
 
-
-  async findOne(id: string): Promise<CategoryDTO> {
-    const result = await api.get<CategoryDTO>(`${ENDPOINT}/${id}`)
-    return result.data
-  },
-
   async create(data: CategoryInput): Promise<CategoryDTO> {
     const result = await api.post<CategoryDTO>(ENDPOINT, data)
     return result.data

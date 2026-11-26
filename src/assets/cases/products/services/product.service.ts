@@ -4,13 +4,6 @@ import type { ProductDTO, ProductInput } from '../dtos/product.dto'
 const ENDPOINT = '/products'
 
 export const ProductService = {
-  async listAll(categoryId?: string): Promise<ProductDTO[]> {
-    const result = await api.get<ProductDTO[]>(ENDPOINT, {
-      params: { categoryId },
-    })
-    return result.data
-  },
-
   // O CMS lista também os produtos inativos
   async listAllWithInactive(): Promise<ProductDTO[]> {
     const result = await api.get<ProductDTO[]>(ENDPOINT, {

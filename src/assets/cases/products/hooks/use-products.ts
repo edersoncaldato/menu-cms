@@ -4,14 +4,6 @@ import { getApiErrorMessage } from '@/lib/axios'
 import { ProductService } from '../services/product.service'
 import type { ProductInput } from '../dtos/product.dto'
 
-export function useProducts(categoryId: string | undefined) {
-  return useQuery({
-    queryKey: ['products', categoryId],
-    queryFn: () => ProductService.listAll(categoryId),
-    enabled: !!categoryId,
-  })
-}
-
 // Todos os produtos (inclusive inativos) para a tela do CMS
 export function useAllProducts() {
   return useQuery({

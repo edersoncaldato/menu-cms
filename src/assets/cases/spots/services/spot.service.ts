@@ -10,11 +10,6 @@ export const SpotService = {
   },
 
 
-  async findOne(id: string): Promise<SpotDTO> {
-    const result = await api.get<SpotDTO>(`${ENDPOINT}/${id}`)
-    return result.data
-  },
-
   // A API cria a mesa sempre ativa; a situação muda na edição
   async create(data: SpotInput): Promise<SpotDTO> {
     const result = await api.post<SpotDTO>(ENDPOINT, { name: data.name })
